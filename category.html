@@ -31,7 +31,7 @@
 <main class="wrap">
 
 <div class="category-banner">
-  <div class="category-icon">⚽</div>
+ <div class="category-icon" id="category-icon">⚽</div>
   <div class="category-banner-title">
     <h2 id="category-title">Sports</h2>
     <span>EXPLORE THE ARENA</span>
@@ -64,7 +64,17 @@ const category = new URLSearchParams(window.location.search).get('category') || 
 
 document.getElementById('category-title').textContent = category;
 document.title = category + ' | The Arena Report';
+const categoryIcons = {
+  football: "⚽",
+  basketball: "🏀",
+  nfl: "🏈",
+  "formula 1": "🏎️",
+  baseball: "⚾"
+};
 
+document.getElementById('category-icon').textContent =
+  categoryIcons[category.toLowerCase()] || "🏆";
+  
 loadArticles().then(articles => {
 const matching = articles.filter(article =>
 (article.category || '').toLowerCase() === category.toLowerCase()
