@@ -74,7 +74,15 @@ const categoryIcons = {
 
 document.getElementById('category-icon').textContent =
   categoryIcons[category.toLowerCase()] || "🏆";
+if (category.toLowerCase() === 'football') {
+  const banner = document.querySelector('.category-banner');
 
+  banner.style.backgroundImage =
+    'linear-gradient(rgba(8,15,32,0.55), rgba(8,15,32,0.65)), url("assets/wembley-stadium.jpg")';
+
+  banner.style.backgroundSize = 'cover';
+  banner.style.backgroundPosition = 'center 55%';
+}
 if (category.toLowerCase() === 'nfl') {
   const banner = document.querySelector('.category-banner');
 
