@@ -102,7 +102,16 @@ if (category.toLowerCase() === 'nfl') {
   banner.style.backgroundSize = 'cover';
   banner.style.backgroundPosition = 'center 55%';
 }
-  
+  if (category.toLowerCase() === 'formula 1') {
+  const banner = document.querySelector('.category-banner');
+
+  banner.style.backgroundImage =
+    'linear-gradient(rgba(8,15,32,0.55), rgba(8,15,32,0.65)), url("assets/F1.jpg")';
+
+  banner.style.backgroundSize = 'cover';
+  banner.style.backgroundPosition = 'center 55%';
+}
+ 
 loadArticles().then(articles => {
 const matching = articles.filter(article =>
 (article.category || '').toLowerCase() === category.toLowerCase()
