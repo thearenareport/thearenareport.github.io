@@ -74,7 +74,8 @@ const categoryIcons = {
 
 document.getElementById('category-icon').textContent =
   categoryIcons[category.toLowerCase()] || "🏆";
-if (category.toLowerCase() === 'football') {
+
+ if (category.toLowerCase() === 'football') {
   const banner = document.querySelector('.category-banner');
 
   banner.style.backgroundImage =
