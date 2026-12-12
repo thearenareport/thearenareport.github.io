@@ -73,7 +73,9 @@ const categoryIcons = {
 };
 
 document.getElementById('category-icon').textContent =
- if (category.toLowerCase() === 'nfl') {
+  categoryIcons[category.toLowerCase()] || "🏆";
+
+if (category.toLowerCase() === 'nfl') {
   const banner = document.querySelector('.category-banner');
 
   banner.style.backgroundImage =
@@ -82,7 +84,6 @@ document.getElementById('category-icon').textContent =
   banner.style.backgroundSize = 'cover';
   banner.style.backgroundPosition = 'center 55%';
 }
-  categoryIcons[category.toLowerCase()] || "🏆";
   
 loadArticles().then(articles => {
 const matching = articles.filter(article =>
